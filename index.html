@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier Doors — Bespoke Door Fitting | Norwich, Norfolk & Suffolk</title>
+<meta name="description" content="Premier Doors — Door fitting specialist with 15+ years carpentry experience. Covering Norwich, Norfolk, Suffolk and surrounding areas. 5★ rated. Call +44 7751 085445.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E2C77A;
+  --gold-dim:rgba(201,168,76,0.12);
+  --gold-border:rgba(201,168,76,0.2);
+  --bg:#0A0806;
+  --bg-card:#120F0A;
+  --bg-card2:#1A1510;
+  --cream:#F0EBE0;
+  --muted:#8A8070;
+  --muted2:#5A5448;
+  --white:#FFFFFF;
+  --ff-display:'Cormorant Garamond',serif;
+  --ff-body:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--ff-body);font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-border);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,backdrop-filter 0.4s}
+nav.scrolled{background:rgba(10,8,6,0.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--gold-border)}
+.nav-logo{font-family:var(--ff-display);font-size:1.5rem;font-weight:500;letter-spacing:0.04em;color:var(--cream);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold)!important;color:var(--bg)!important;padding:0.55rem 1.4rem;font-weight:500;transition:background 0.3s!important}
+.nav-cta:hover{background:var(--gold-light)!important}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-hamburger span{width:24px;height:1px;background:var(--cream);transition:all 0.3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 4rem 5rem}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(201,168,76,0.06) 0%,transparent 60%),linear-gradient(160deg,#0A0806 0%,#120F0A 50%,#0A0806 100%)}
+.hero-grid-lines{position:absolute;inset:0;opacity:0.04;background-image:linear-gradient(var(--gold) 0.5px,transparent 0.5px),linear-gradient(90deg,var(--gold) 0.5px,transparent 0.5px);background-size:80px 80px}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-eyebrow{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;display:flex;align-items:center;gap:1rem}
+.hero-eyebrow::before{content:'';display:block;width:40px;height:0.5px;background:var(--gold)}
+.hero-title{font-family:var(--ff-display);font-size:clamp(3.2rem,7vw,6rem);font-weight:300;line-height:1.05;margin-bottom:1.8rem;letter-spacing:-0.01em}
+.hero-title strong{font-weight:500;font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:460px;margin-bottom:2.8rem;font-weight:300;line-height:1.8}
+.hero-actions{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+.btn-gold{display:inline-flex;align-items:center;gap:0.6rem;background:var(--gold);color:var(--bg);font-family:var(--ff-body);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;padding:1rem 2rem;font-weight:500;text-decoration:none;transition:background 0.3s,transform 0.2s;cursor:pointer;border:none}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.6rem;border:0.5px solid var(--gold-border);color:var(--cream);font-family:var(--ff-body);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;padding:1rem 2rem;font-weight:400;text-decoration:none;transition:border-color 0.3s,color 0.3s,transform 0.2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-badge{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.6rem}
+.hero-badge-circle{width:140px;height:140px;border:0.5px solid var(--gold-border);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(201,168,76,0.05);position:relative;animation:rotate-badge 20s linear infinite}
+@keyframes rotate-badge{to{transform:rotate(360deg)}}
+.hero-badge-inner{position:absolute;display:flex;flex-direction:column;align-items:center;animation:counter-rotate 20s linear infinite}
+@keyframes counter-rotate{to{transform:rotate(-360deg)}}
+.hero-badge-circle svg{position:absolute;width:100%;height:100%}
+.hero-badge-num{font-family:var(--ff-display);font-size:2rem;font-weight:500;color:var(--gold);line-height:1}
+.hero-badge-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);text-align:center}
+.hero-stars{color:var(--gold);font-size:0.7rem;letter-spacing:2px}
+.hero-scroll{position:absolute;bottom:2.5rem;left:4rem;display:flex;align-items:center;gap:1rem;color:var(--muted);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase}
+.hero-scroll-line{width:60px;height:0.5px;background:var(--muted2);position:relative;overflow:hidden}
+.hero-scroll-line::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--gold);animation:scroll-line 2s ease-in-out infinite}
+@keyframes scroll-line{0%{left:-100%}100%{left:100%}}
+
+/* SECTION COMMON */
+section{padding:6rem 4rem}
+.section-label{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:0.8rem}
+.section-label::before{content:'';display:block;width:30px;height:0.5px;background:var(--gold)}
+.section-title{font-family:var(--ff-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.15;margin-bottom:1rem}
+.section-title em{font-style:italic;color:var(--gold)}
+.divider{width:60px;height:0.5px;background:var(--gold);margin:1.5rem 0}
+
+/* SERVICES */
+.services{background:var(--bg-card)}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem;flex-wrap:wrap}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--gold-border)}
+.service-card{background:var(--bg-card);padding:2.5rem;transition:background 0.3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.service-card:hover{background:var(--bg-card2)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:48px;height:48px;margin-bottom:1.5rem;opacity:0.7}
+.service-num{font-family:var(--ff-display);font-size:0.75rem;font-weight:400;color:var(--muted2);letter-spacing:0.1em;margin-bottom:0.8rem}
+.service-name{font-family:var(--ff-display);font-size:1.35rem;font-weight:400;margin-bottom:0.8rem;color:var(--cream)}
+.service-desc{font-size:0.85rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* THREE COLUMN WITH VERTICAL SCROLLERS */
+.three-col{display:grid;grid-template-columns:220px 1fr 220px;gap:0;overflow:hidden;min-height:700px;position:relative;background:var(--bg)}
+
+/* VERTICAL TESTIMONIAL SCROLLERS */
+.v-scroller{overflow:hidden;position:relative;background:var(--bg-card);border-right:0.5px solid var(--gold-border)}
+.v-scroller:last-child{border-right:none;border-left:0.5px solid var(--gold-border)}
+.v-track{display:flex;flex-direction:column;gap:0}
+.v-track-inner{display:flex;flex-direction:column;animation:scroll-down 30s linear infinite}
+.v-track-inner.reverse{animation:scroll-up 30s linear infinite}
+@keyframes scroll-down{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+@keyframes scroll-up{0%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+.v-card{padding:1.8rem 1.4rem;border-bottom:0.5px solid var(--gold-border);flex-shrink:0}
+.v-card-stars{color:var(--gold);font-size:0.65rem;letter-spacing:3px;margin-bottom:0.8rem}
+.v-card-text{font-family:var(--ff-display);font-size:0.95rem;font-weight:300;font-style:italic;line-height:1.6;color:var(--cream);margin-bottom:0.8rem}
+.v-card-name{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+/* ABOUT CENTER COLUMN */
+.about-center{padding:5rem 3.5rem;display:flex;flex-direction:column;justify-content:center}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:2.5rem 0}
+.stat-item{border-top:0.5px solid var(--gold-border);padding-top:1.2rem}
+.stat-num{font-family:var(--ff-display);font-size:2.8rem;font-weight:300;color:var(--gold);line-height:1}
+.stat-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem;font-weight:400}
+.about-desc{font-size:0.9rem;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:1.5rem}
+
+/* GALLERY STRIP */
+.gallery-strip{background:var(--bg);padding:0 4rem 6rem}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 220px;gap:3px}
+.g-item{background:var(--bg-card2);position:relative;overflow:hidden;cursor:pointer}
+.g-item:first-child{grid-row:1/3}
+.g-item-overlay{position:absolute;inset:0;background:rgba(10,8,6,0.5);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;opacity:0;transition:opacity 0.3s}
+.g-item:hover .g-item-overlay{opacity:1}
+.g-item-label{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.g-item-title{font-family:var(--ff-display);font-size:1.1rem;color:var(--cream)}
+.g-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;opacity:0.3}
+.g-placeholder svg{opacity:0.4}
+.g-placeholder span{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+
+/* HORIZONTAL TESTIMONIAL TICKER */
+.h-ticker{background:var(--bg-card);border-top:0.5px solid var(--gold-border);border-bottom:0.5px solid var(--gold-border);padding:2rem 0;overflow:hidden;position:relative}
+.h-ticker::before,.h-ticker::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2}
+.h-ticker::before{left:0;background:linear-gradient(90deg,var(--bg-card),transparent)}
+.h-ticker::after{right:0;background:linear-gradient(270deg,var(--bg-card),transparent)}
+.h-ticker-track{display:flex;gap:0;animation:ticker-move 35s linear infinite;width:max-content}
+.h-ticker-item{display:flex;align-items:center;gap:2rem;padding:0 3rem;flex-shrink:0;white-space:nowrap}
+.h-ticker-quote{font-family:var(--ff-display);font-size:1.05rem;font-style:italic;font-weight:300;color:var(--cream)}
+.h-ticker-author{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.h-ticker-sep{color:var(--gold-border);font-size:1.2rem}
+@keyframes ticker-move{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* CONTACT */
+.contact{background:var(--bg-card);position:relative;overflow:hidden}
+.contact-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(201,168,76,0.05) 0%,transparent 60%)}
+.contact-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.contact-info-items{display:flex;flex-direction:column;gap:1.5rem;margin-top:2.5rem}
+.contact-info-item{display:flex;align-items:flex-start;gap:1.2rem;padding:1.5rem;border:0.5px solid var(--gold-border);transition:border-color 0.3s,background 0.3s;text-decoration:none}
+.contact-info-item:hover{border-color:var(--gold);background:var(--gold-dim)}
+.contact-info-icon{width:40px;height:40px;background:var(--gold-dim);border:0.5px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-info-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.contact-info-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem;font-weight:500}
+.contact-info-val{font-family:var(--ff-display);font-size:1.05rem;font-weight:400;color:var(--cream)}
+.contact-form-side{display:flex;flex-direction:column;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem}
+.form-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.form-input{background:rgba(255,255,255,0.03);border:0.5px solid var(--gold-border);color:var(--cream);font-family:var(--ff-body);font-size:0.9rem;padding:0.85rem 1.1rem;outline:none;transition:border-color 0.3s;font-weight:300;appearance:none;-webkit-appearance:none}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:var(--muted2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-select{background:var(--bg-card);border:0.5px solid var(--gold-border);color:var(--cream);font-family:var(--ff-body);font-size:0.9rem;padding:0.85rem 1.1rem;outline:none;transition:border-color 0.3s;font-weight:300;cursor:pointer;-webkit-appearance:none;appearance:none;width:100%}
+.form-select option{background:var(--bg-card)}
+.form-textarea{background:rgba(255,255,255,0.03);border:0.5px solid var(--gold-border);color:var(--cream);font-family:var(--ff-body);font-size:0.9rem;padding:0.85rem 1.1rem;outline:none;transition:border-color 0.3s;font-weight:300;resize:vertical;min-height:120px;width:100%}
+.form-textarea:focus{border-color:var(--gold)}
+.form-textarea::placeholder{color:var(--muted2)}
+.btn-wa{display:inline-flex;align-items:center;gap:0.8rem;background:#25D366;color:#fff;font-family:var(--ff-body);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:1rem 2rem;font-weight:500;border:none;cursor:pointer;transition:background 0.3s,transform 0.2s;width:100%;justify-content:center}
+.btn-wa:hover{background:#1db954;transform:translateY(-2px)}
+.wa-icon{width:20px;height:20px;fill:white}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:0.5px solid var(--gold-border);padding:3rem 4rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
+.footer-logo{font-family:var(--ff-display);font-size:1.2rem;font-weight:500;color:var(--cream)}
+.footer-logo span{color:var(--gold)}
+.footer-copy{font-size:0.72rem;color:var(--muted);letter-spacing:0.05em;text-align:center}
+.footer-links{display:flex;justify-content:flex-end;gap:2rem}
+.footer-links a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-areas{font-size:0.7rem;color:var(--muted2);margin-top:0.3rem;letter-spacing:0.05em}
+
+/* AREAS BANNER */
+.areas-banner{background:var(--bg);border-top:0.5px solid var(--gold-border);border-bottom:0.5px solid var(--gold-border);padding:1.2rem 4rem;display:flex;align-items:center;gap:3rem;overflow:hidden}
+.areas-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap;flex-shrink:0}
+.areas-list{display:flex;gap:2.5rem;animation:ticker-move 20s linear infinite;width:max-content}
+.areas-list span{font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.areas-list .dot{color:var(--gold);font-size:0.5rem}
+
+/* FLOATING WA */
+.float-wa{position:fixed;bottom:2rem;right:2rem;z-index:200;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(37,211,102,0.35);transition:transform 0.3s,box-shadow 0.3s;text-decoration:none}
+.float-wa:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(37,211,102,0.5)}
+.float-wa svg{width:26px;height:26px;fill:white}
+.float-wa-pulse{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(37,211,102,0.4);animation:wa-pulse 2s ease-out infinite}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:0.8}100%{transform:scale(1.4);opacity:0}}
+
+/* MOBILE NAV */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem}
+  .nav-links{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:99}
+  .nav-links.open{display:flex}
+  .nav-hamburger{display:flex;z-index:100}
+  .hero{padding:6rem 1.5rem 4rem;min-height:90vh}
+  .hero-badge{display:none}
+  section{padding:4rem 1.5rem}
+  .services-header{flex-direction:column;align-items:flex-start}
+  .three-col{grid-template-columns:80px 1fr 80px}
+  .v-card{padding:1rem 0.6rem}
+  .v-card-text{font-size:0.78rem}
+  .about-center{padding:3rem 1.5rem}
+  .gallery-strip{padding:0 1.5rem 4rem}
+  .contact-inner{grid-template-columns:1fr;gap:3rem}
+  .form-row{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;text-align:center;gap:1rem}
+  .footer-links{justify-content:center}
+  .areas-banner{padding:1.2rem 1.5rem}
+}
+@media(max-width:600px){
+  .three-col{grid-template-columns:60px 1fr 60px}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g-item:first-child{grid-row:auto}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/447751085445?text=Hello%20Premier%20Doors!%20I%27d%20like%20to%20enquire%20about%20your%20services." class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <div class="float-wa-pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Premier<span>.</span>Doors</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/447751085445" target="_blank" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premier Doors — Norwich</div>
+    <h1 class="hero-title">
+      Bespoke Door Fitting.<br>
+      <strong>Unmatched Craft.</strong>
+    </h1>
+    <p class="hero-sub">15+ years of carpentry excellence across Norfolk, Suffolk &amp; surrounding areas. Every door, perfectly placed.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/447751085445?text=Hello%20Premier%20Doors!%20I%27d%20like%20to%20get%20a%20free%20quote." class="btn-gold" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Free Quote via WhatsApp
+      </a>
+      <a href="tel:+447751085445" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15z"/></svg>
+        +44 7751 085445
+      </a>
+    </div>
+  </div>
+
+  <!-- ROTATING BADGE -->
+  <div class="hero-badge">
+    <div class="hero-badge-circle">
+      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><path id="circlePath" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+        <text fill="#C9A84C" font-size="9.5" font-family="Jost" letter-spacing="5.5" font-weight="400">
+          <textPath href="#circlePath">5★ RATED · NORWICH · NORFOLK · SUFFOLK ·</textPath>
+        </text>
+      </svg>
+      <div class="hero-badge-inner">
+        <div class="hero-badge-num">5.0</div>
+        <div class="hero-stars">★★★★★</div>
+        <div class="hero-badge-label">11 Reviews<br>Google</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- AREAS BANNER -->
+<div class="areas-banner">
+  <span class="areas-label">Serving</span>
+  <div class="areas-list" id="areasList">
+    <span>Norwich</span><span class="dot">◆</span>
+    <span>Norfolk</span><span class="dot">◆</span>
+    <span>Suffolk</span><span class="dot">◆</span>
+    <span>Ipswich</span><span class="dot">◆</span>
+    <span>Wymondham</span><span class="dot">◆</span>
+    <span>Diss</span><span class="dot">◆</span>
+    <span>Attleborough</span><span class="dot">◆</span>
+    <span>Thetford</span><span class="dot">◆</span>
+    <span>Beccles</span><span class="dot">◆</span>
+    <span>Norwich</span><span class="dot">◆</span>
+    <span>Norfolk</span><span class="dot">◆</span>
+    <span>Suffolk</span><span class="dot">◆</span>
+    <span>Ipswich</span><span class="dot">◆</span>
+    <span>Wymondham</span><span class="dot">◆</span>
+    <span>Diss</span><span class="dot">◆</span>
+    <span>Attleborough</span><span class="dot">◆</span>
+    <span>Thetford</span><span class="dot">◆</span>
+    <span>Beccles</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Expert Services,<br><em>Flawless Finish</em></h2>
+    </div>
+    <p style="max-width:380px;color:var(--muted);font-size:0.88rem;line-height:1.9;font-weight:300">Every project is approached with precision and respect for your home. Open 24 hours — whenever you need us.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="32" height="40" rx="2"/><line x1="8" y1="24" x2="40" y2="24"/><circle cx="12" cy="26" r="1.5"/></svg>
+      <div class="service-num">01</div>
+      <div class="service-name">Internal Door Fitting</div>
+      <p class="service-desc">Precision fitting of all internal door types — panel, flush, glazed, and more. Perfectly hung and aligned every time.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="36" height="40" rx="2"/><rect x="12" y="10" width="10" height="14" rx="1"/><rect x="26" y="10" width="10" height="14" rx="1"/><rect x="12" y="28" width="10" height="10" rx="1"/><rect x="26" y="28" width="10" height="10" rx="1"/></svg>
+      <div class="service-num">02</div>
+      <div class="service-name">External Door Installation</div>
+      <p class="service-desc">Secure, weatherproof external door fitting with expert draught-proofing, locks, and frame replacement where needed.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h14v32H8z"/><path d="M26 8h14v32H26z"/><line x1="8" y1="4" x2="40" y2="4"/><line x1="8" y1="44" x2="40" y2="44"/></svg>
+      <div class="service-num">03</div>
+      <div class="service-name">Bi-fold &amp; Sliding Doors</div>
+      <p class="service-desc">Transform your living spaces with elegantly installed bi-fold and sliding door systems, creating seamless flow between rooms.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="32" height="40" rx="2"/><path d="M16 20l4 4 8-8"/><circle cx="36" cy="30" r="4"/></svg>
+      <div class="service-num">04</div>
+      <div class="service-name">Fire Doors</div>
+      <p class="service-desc">Certified fire door installation to meet regulations. Essential protection for your home or business, fitted to exacting standards.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36l6-24"/><path d="M24 12c4 0 10 4 10 12s-6 12-10 12"/><path d="M12 24h16"/></svg>
+      <div class="service-num">05</div>
+      <div class="service-name">Door Repairs &amp; Adjustments</div>
+      <p class="service-desc">Sticking, rattling, or dragging door? Expert diagnosis and repair to restore smooth, quiet, and secure operation.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38l4-4 20-20 4 4-20 20z"/><path d="M30 14l4 4"/><path d="M14 34l-4 6-2 2 2-2 6-4z"/></svg>
+      <div class="service-num">06</div>
+      <div class="service-name">Bespoke Carpentry</div>
+      <p class="service-desc">Custom frames, architraves, skirting, and finishing details. The craftsmanship that elevates a house to a home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THREE COLUMN: VERTICAL SCROLLERS + ABOUT -->
+<div class="three-col" id="about">
+
+  <!-- LEFT VERTICAL SCROLLER (scrolls down) -->
+  <div class="v-scroller">
+    <div class="v-track">
+      <div class="v-track-inner" id="leftScroller">
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Absolutely superb craftsmanship. Six internal doors fitted and they look stunning."</p><div class="v-card-name">James H. — Norwich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Transformed our hallway completely. Beautiful oak doors, fitted perfectly."</p><div class="v-card-name">Robert K. — Suffolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Fast, reliable, and the craftsmanship is outstanding."</p><div class="v-card-name">Emma T. — Norwich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Punctual, professional, and the result is simply stunning."</p><div class="v-card-name">Michael B. — Norfolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Replaced all our internal doors — looks like a different house!"</p><div class="v-card-name">Helen R. — Suffolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"The fire door installation was done perfectly. Highly recommend."</p><div class="v-card-name">Thomas G. — Norwich</div></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Absolutely superb craftsmanship. Six internal doors fitted and they look stunning."</p><div class="v-card-name">James H. — Norwich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Transformed our hallway completely. Beautiful oak doors, fitted perfectly."</p><div class="v-card-name">Robert K. — Suffolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Fast, reliable, and the craftsmanship is outstanding."</p><div class="v-card-name">Emma T. — Norwich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Punctual, professional, and the result is simply stunning."</p><div class="v-card-name">Michael B. — Norfolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Replaced all our internal doors — looks like a different house!"</p><div class="v-card-name">Helen R. — Suffolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"The fire door installation was done perfectly. Highly recommend."</p><div class="v-card-name">Thomas G. — Norwich</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER: ABOUT -->
+  <div class="about-center">
+    <div class="section-label">About Premier Doors</div>
+    <h2 class="section-title">15+ Years of<br><em>Carpentry Excellence</em></h2>
+    <div class="divider"></div>
+    <p class="about-desc">Premier Doors is a specialist door fitting and carpentry service based in Norwich, trusted by homeowners and businesses across Norfolk, Suffolk, and the surrounding regions.</p>
+    <p class="about-desc">With over 15 years of hands-on experience, every project receives the same dedication to quality — from a single internal door to a full property renovation. We take pride in neat, punctual, and professional work.</p>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">15<span style="font-size:1.5rem">+</span></div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num">5.0</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat-item"><div class="stat-num">24<span style="font-size:1rem">/7</span></div><div class="stat-label">Available</div></div>
+      <div class="stat-item"><div class="stat-num">100<span style="font-size:1.5rem">%</span></div><div class="stat-label">Satisfaction</div></div>
+    </div>
+    <a href="https://wa.me/447751085445?text=Hello!%20I%27d%20like%20to%20discuss%20a%20door%20project." class="btn-gold" target="_blank" style="align-self:flex-start">
+      Discuss Your Project
+    </a>
+  </div>
+
+  <!-- RIGHT VERTICAL SCROLLER (scrolls up) -->
+  <div class="v-scroller">
+    <div class="v-track">
+      <div class="v-track-inner reverse" id="rightScroller">
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"5 stars isn't enough. Incredible attention to detail on every door."</p><div class="v-card-name">David L. — Ipswich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Stunning bi-fold installation. Our living space is completely transformed."</p><div class="v-card-name">Claire W. — Norwich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Highly professional. Arrived on time and left the place spotless."</p><div class="v-card-name">Sarah M. — Norfolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Fixed our sticking door the same day. Brilliant service."</p><div class="v-card-name">Andrew P. — Diss</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Premier Doors made our home feel like a luxury property."</p><div class="v-card-name">Lucy F. — Norfolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Would not use anyone else. Simply the best in Norwich."</p><div class="v-card-name">George N. — Norwich</div></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"5 stars isn't enough. Incredible attention to detail on every door."</p><div class="v-card-name">David L. — Ipswich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Stunning bi-fold installation. Our living space is completely transformed."</p><div class="v-card-name">Claire W. — Norwich</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Highly professional. Arrived on time and left the place spotless."</p><div class="v-card-name">Sarah M. — Norfolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Fixed our sticking door the same day. Brilliant service."</p><div class="v-card-name">Andrew P. — Diss</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Premier Doors made our home feel like a luxury property."</p><div class="v-card-name">Lucy F. — Norfolk</div></div>
+        <div class="v-card"><div class="v-card-stars">★★★★★</div><p class="v-card-text">"Would not use anyone else. Simply the best in Norwich."</p><div class="v-card-name">George N. — Norwich</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-strip" id="gallery">
+  <div style="padding:4rem 0 2.5rem">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Crafted with<br><em>Pride</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item">
+      <div class="g-placeholder">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"><rect x="8" y="4" width="32" height="40" rx="2"/><line x1="8" y1="24" x2="40" y2="24"/><circle cx="12" cy="26" r="1.5" fill="#C9A84C"/></svg>
+        <span>Featured Project</span>
+      </div>
+      <div class="g-item-overlay"><div class="g-item-label">Internal</div><div class="g-item-title">Oak Panel Doors — Norwich Home</div></div>
+    </div>
+    <div class="g-item">
+      <div class="g-placeholder">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"><path d="M8 8h14v32H8z"/><path d="M26 8h14v32H26z"/></svg>
+        <span>Bi-fold</span>
+      </div>
+      <div class="g-item-overlay"><div class="g-item-label">Bi-fold</div><div class="g-item-title">Garden Room — Norfolk</div></div>
+    </div>
+    <div class="g-item">
+      <div class="g-placeholder">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"><rect x="6" y="4" width="36" height="40" rx="2"/><rect x="12" y="10" width="10" height="14" rx="1"/><rect x="26" y="10" width="10" height="14" rx="1"/></svg>
+        <span>External</span>
+      </div>
+      <div class="g-item-overlay"><div class="g-item-label">External</div><div class="g-item-title">Front Door — Ipswich</div></div>
+    </div>
+    <div class="g-item">
+      <div class="g-placeholder">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"><rect x="8" y="4" width="32" height="40" rx="2"/><path d="M16 20l4 4 8-8"/></svg>
+        <span>Fire Door</span>
+      </div>
+      <div class="g-item-overlay"><div class="g-item-label">Fire Door</div><div class="g-item-title">Commercial Install — Norwich</div></div>
+    </div>
+    <div class="g-item">
+      <div class="g-placeholder">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"><path d="M10 38l4-4 20-20 4 4-20 20z"/></svg>
+        <span>Bespoke</span>
+      </div>
+      <div class="g-item-overlay"><div class="g-item-label">Bespoke</div><div class="g-item-title">Custom Frame — Suffolk</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HORIZONTAL TESTIMONIAL TICKER -->
+<div class="h-ticker">
+  <div class="h-ticker-track" id="hTicker">
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Outstanding craftsmanship from start to finish"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">James H., Norwich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Transformed our home completely"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Sarah M., Norfolk</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"The best door fitter in Norwich — no question"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Robert K., Suffolk</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Reliable, tidy and absolutely brilliant"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Emma T., Norwich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"5 stars isn't enough — truly exceptional work"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">David L., Ipswich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Would not use anyone else in Norfolk"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Claire W., Norwich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <!-- Duplicate for loop -->
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Outstanding craftsmanship from start to finish"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">James H., Norwich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Transformed our home completely"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Sarah M., Norfolk</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"The best door fitter in Norwich — no question"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Robert K., Suffolk</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Reliable, tidy and absolutely brilliant"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Emma T., Norwich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"5 stars isn't enough — truly exceptional work"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">David L., Ipswich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+    <div class="h-ticker-item"><span class="h-ticker-quote">"Would not use anyone else in Norfolk"</span><span class="h-ticker-sep">—</span><span class="h-ticker-author">Claire W., Norwich</span></div>
+    <div class="h-ticker-item">★★★★★</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Start Your<br><em>Project Today</em></h2>
+      <div class="divider"></div>
+      <p style="color:var(--muted);font-size:0.88rem;line-height:1.9;font-weight:300;max-width:400px;margin-bottom:0.5rem">Ready to transform your home? Reach out via WhatsApp for the fastest response, or call directly. Open 24 hours.</p>
+      <div class="contact-info-items">
+        <a href="tel:+447751085445" class="contact-info-item" style="color:inherit">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15z"/></svg></div>
+          <div><div class="contact-info-label">Call Anytime</div><div class="contact-info-val">+44 7751 085445</div></div>
+        </a>
+        <a href="https://wa.me/447751085445" class="contact-info-item" target="_blank" style="color:inherit">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="#C9A84C" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div>
+          <div><div class="contact-info-label">WhatsApp</div><div class="contact-info-val">Message Us Directly</div></div>
+        </a>
+        <div class="contact-info-item" style="cursor:default">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="contact-info-label">Hours</div><div class="contact-info-val">Open 24 Hours, 7 Days</div></div>
+        </div>
+        <div class="contact-info-item" style="cursor:default">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="contact-info-label">Areas Covered</div><div class="contact-info-val" style="font-size:0.9rem">Norwich · Norfolk · Suffolk</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-side">
+      <p style="font-family:var(--ff-display);font-size:1.05rem;font-style:italic;color:var(--muted);margin-bottom:0.5rem">Fill in below and tap Send — your message will go straight to WhatsApp.</p>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" type="text" placeholder="John Smith" id="cf-name"></div>
+        <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" placeholder="+44 7000 000000" id="cf-phone"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Needed</label>
+        <select class="form-select form-input" id="cf-service">
+          <option value="">Select a service...</option>
+          <option>Internal Door Fitting</option>
+          <option>External Door Installation</option>
+          <option>Bi-fold / Sliding Doors</option>
+          <option>Fire Doors</option>
+          <option>Door Repairs &amp; Adjustments</option>
+          <option>Bespoke Carpentry</option>
+          <option>Other / General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Describe the work you need done..." id="cf-message"></textarea></div>
+      <button class="btn-wa" onclick="sendToWhatsApp()">
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Send Message via WhatsApp
+      </button>
+      <p style="font-size:0.72rem;color:var(--muted2);text-align:center;letter-spacing:0.04em">Opens WhatsApp with your details pre-filled · Fastest response guaranteed</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Premier<span>.</span>Doors</div>
+    <div class="footer-areas">Norwich · Norfolk · Suffolk · and surrounding areas</div>
+  </div>
+  <div class="footer-copy">
+    © 2025 Premier Doors. All rights reserved.<br>
+    <span style="color:var(--muted2)">Bespoke Door Fitting &amp; Carpentry</span>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+447751085445">Call Us</a>
+  </div>
+</footer>
+
+<script>
+// NAV scroll effect
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+
+// Mobile hamburger
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>{navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// WhatsApp form
+function sendToWhatsApp(){
+  const name=document.getElementById('cf-name').value||'Not provided';
+  const phone=document.getElementById('cf-phone').value||'Not provided';
+  const service=document.getElementById('cf-service').value||'General Enquiry';
+  const message=document.getElementById('cf-message').value||'No message provided';
+  const text=`Hello Premier Doors!%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A%0A*Message:* ${encodeURIComponent(message)}`;
+  window.open(`https://wa.me/447751085445?text=${text}`,'_blank');
+}
+
+// Pause scrollers on hover
+document.querySelectorAll('.v-scroller').forEach(s=>{
+  s.addEventListener('mouseenter',()=>s.querySelectorAll('.v-track-inner').forEach(t=>t.style.animationPlayState='paused'));
+  s.addEventListener('mouseleave',()=>s.querySelectorAll('.v-track-inner').forEach(t=>t.style.animationPlayState='running'));
+});
+document.querySelector('.h-ticker').addEventListener('mouseenter',()=>document.getElementById('hTicker').style.animationPlayState='paused');
+document.querySelector('.h-ticker').addEventListener('mouseleave',()=>document.getElementById('hTicker').style.animationPlayState='running');
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const target=document.querySelector(a.getAttribute('href'));
+  if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+}));
+</script>
+</body>
+</html>
